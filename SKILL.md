@@ -143,6 +143,7 @@ zsh/蜜罐/rfw/Docker/换内核一律不装，并在报告里写清实际装了�
 | Ubuntu 卸 snap 后 `/snap/bin` 仍在 PATH | 清 4 处残留：`/etc/sudoers` secure_path、`/etc/environment`、`/etc/profile.d/apps-bin-path.sh`、`apt.conf.d/20snapd.conf` |
 | `Port` 是多值参数，死手开关"覆盖"不掉它 | `sshd -T` 会得到 `port 22 port 22222`；涉及端口要**重写**加固文件；死手文件名须排在加固文件**之前** |
 | 远端 `/dev/tcp` 探测端口不可信（透明代理下任何端口都"开放"） | 用服务器侧 nft `policy drop` + 计数器，或端到端真实连接 |
+| 云厂商安全组（阿里云等）未放行新 SSH 端口：服务端 LISTEN 但外部连接**超时**（丢包，不是 refused），极易误判为"服务没生效" | 迁端口前先在云控制台放行；真连一次超时 = 安全组拦截，别回滚 sshd 配置去背锅 |
 | 只跑一个子命令就断定大脚本"不会改 X" | 先 `grep -nE 'kernel\|grub\|sources.list\|sysctl'` 穷尽能力（bbrv3-lite 就有 `bbr kernel install`） |
 | 蜜罐 jail 用 `nftables[type=allports]` 会把管理端一起封（连 22222 也 `Connection closed`） | 见铁律 0；恢复靠**另一个 IP**（跳板机 `ssh -J`）`fail2ban-client set <jail> unbanip <你的IP>` |
 | `ignoreself` 是独立于 `ignoreip` 的第二道忽略 | 本机自发测试永远 0 命中；用真正外部源或 `fail2ban-regex` 离线验证 |

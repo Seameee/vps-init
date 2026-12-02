@@ -33,11 +33,12 @@ git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions \
 git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting \
     "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting"
 # 5) 覆盖为用户的自定义 .zshrc（放在最后，否则会被 oh-my-zsh 模板覆盖）
-#    方式 A（推荐）：用本 skill 内置、已实机验证的配置（见 §3）
-install -m 644 "$SKILL_DIR/assets/zshrc-seameee.zshrc" "$HOME/.zshrc"
-#    方式 B：从用户的 gist 拉取
-# curl -fsSL -o "$HOME/.zshrc" \
-#     "https://gist.githubusercontent.com/<用户>/<gist-id>/raw/.zshrc"
+#    默认：Seamee 的 gist .zshrc（用户已指定为默认，2026-12-02）。
+#    优先直接从 gist 拉，拿不到时用本 skill 内置镜像（内容相同，SHA256 见 §3）
+curl -fsSL -o "$HOME/.zshrc" \
+    "https://gist.githubusercontent.com/Seameee/ab0a81e3ef476e6059f35a0785f12a32/raw/.zshrc" \
+  || install -m 644 "$SKILL_DIR/assets/zshrc.zshrc" "$HOME/.zshrc"
+#    其他用户的 .zshrc：先拿到文件再分析依赖（见 §3 末尾），确认后覆盖
 # 6) 验证
 zsh -n "$HOME/.zshrc"                       # 语法检查
 zsh -ic 'echo "plugins OK: ${#plugins[@]}"' # 交互式加载，看有无报错
@@ -45,12 +46,18 @@ zsh -ic 'echo "plugins OK: ${#plugins[@]}"' # 交互式加载，看有无报错
 ### 关于 `RUNZSH=no CHSH=no`
 两个都要：`RUNZSH=no` —— 装完不要把当前会话切成 zsh（会中断后续脚本）；`CHSH=no` —— 不要自动改默认 shell（我们自己 `chsh`，避免安装器把 shell 切到非预期路径）。
 
-## 3. 本 skill 内置的用户配置（可直接选用，免下载）
-**`assets/zshrc-seameee.zshrc`** —— 已在 **NoBrand-JP 2**（Debian 13，2026-10-14）实机验证通过。
+## 3. 默认 .zshrc：Seamee 的 gist（用户指定）
+
+**用户已明确（2026-12-02）：初始化 Seamee 的机器时，zsh 默认用这份 gist，不要再问来源。**
+
+- gist URL：<https://gist.githubusercontent.com/Seameee/ab0a81e3ef476e6059f35a0785f12a32/raw/.zshrc>
+- 本 skill 内置镜像：**`assets/zshrc.zshrc`**（与 gist 内容完全相同，拉不到 gist 时回退用）
+- 已在 **NoBrand-JP 2**（Debian 13，2026-10-14）实机验证通过。
 
 | 项 | 值 |
 |---|---|
 | 来源 gist | `https://gist.githubusercontent.com/Seameee/ab0a81e3ef476e6059f35a0785f12a32/raw/.zshrc` |
+| 内置镜像 | `assets/zshrc.zshrc`（同内容） |
 | 行数 / 字节 | 267 行 / 10134 字节 |
 | **SHA256** | `fb36c3c63ca6936a0a51a75ba5057d9b1be5acfafb79083072ddeca49c96c587` |
 | 主题 | `ys`（oh-my-zsh **内置**，无需下载） |
@@ -59,7 +66,7 @@ zsh -ic 'echo "plugins OK: ${#plugins[@]}"' # 交互式加载，看有无报错
 | 运行期额外依赖 | `jq`、`wget`（`getip` 函数用）；`fastfetch`/`neofetch` 见下方警告 |
 
 ```bash
-SKILL_DIR=~/.dsh/skills/vps-init
+SKILL_DIR=~/.pi/agent/skills/vps-init
 install -m 644 "$SKILL_DIR/assets/zshrc-seameee.zshrc" "$HOME/.zshrc"
 sha256sum "$HOME/.zshrc"    # 必须等于上表的 SHA256
 ```

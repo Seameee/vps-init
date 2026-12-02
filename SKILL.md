@@ -43,7 +43,7 @@ sh /tmp/vps-check.sh recon | tee /tmp/recon.out      # Alpine/Debian 通用
 其余文件同理（`$REPO/scripts/f2b-guard.sh`、`$REPO/assets/zshrc.zshrc`、
 `$REPO/references/<name>.md`）。**本地已有仓库副本时**直接用本地路径，不必联网。
 
-技能目录本身就是该仓库的克隆，更新即 `git -C ~/.dsh/skills/vps-init pull --ff-only`。
+技能目录本身就是该仓库的克隆，更新即 `git -C ~/.pi/agent/skills/vps-init pull --ff-only`。
 改了技能要发布：`git add -A && git commit && git push`（改完先本地 `sh -n` 过一遍语法）。
 
 ## 分层
@@ -108,7 +108,7 @@ test -f /run/systemd/generator/ssh.socket.d/addresses.conf && echo "有 generato
 
 ## 必问项（即使用户已选层级）
 
-1. **zsh / oh-my-zsh / 自定义 .zshrc**？内置已验证配置：`assets/zshrc.zshrc`
+1. **zsh / oh-my-zsh / 自定义 .zshrc**？默认用 Seamee 的 gist .zshrc（用户已指定，无需再问来源）：`https://gist.githubusercontent.com/Seameee/ab0a81e3ef476e6059f35a0785f12a32/raw/.zshrc`，内置镜像 `assets/zshrc.zshrc`，详见 `references/zsh.md` §3
 2. **SSH 是否换端口？22 是否给蜜罐占着？**
 3. 是否需要按国家方向屏蔽（rfw）？
 4. 是否装 BBRv3-lite 的 `bbr kernel install`（换 XanMod 内核 + 改 GRUB，高风险）？
